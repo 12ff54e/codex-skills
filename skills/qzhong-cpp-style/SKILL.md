@@ -1,9 +1,9 @@
 ---
 name: qzhong-cpp-style
-description: Write, refactor, or review C++ and CUDA C++ in Qzhong's personal style, inferred from BSplineInterpolation, mct/libmeq, clap.h, and the cuMES coding guide. Use for C++ implementation in Qzhong's projects or requests to code like Qzhong; preserve the target project's compatibility and local conventions.
+description: Write, refactor, or review C++ and CUDA C++ in QZhong's personal style, inferred from BSplineInterpolation, mct/libmeq, clap.h, and the cuMES coding guide. Use for C++ implementation in QZhong's projects or requests to code like QZhong; preserve the target project's compatibility and local conventions.
 ---
 
-# Qzhong C++ Style
+# QZhong C++ Style
 
 Write compact, mathematically legible C++ with reusable typed components,
 convenient public APIs, and explicit control over storage and computation.

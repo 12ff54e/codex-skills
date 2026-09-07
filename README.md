@@ -1,6 +1,6 @@
 # Codex Skills
 
-Personal coding skills by Qzhong.
+Personal coding skills by QZhong.
 
 ## Available skills
 
