@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qzhong C++ Style"
+  short_description: "Write C++ in Qzhong’s numerical-library style"
+  default_prompt: "Use $qzhong-cpp-style to implement this C++ change in my style."
