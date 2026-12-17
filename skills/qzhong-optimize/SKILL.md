@@ -6,8 +6,32 @@ description: Profile, speed up, or reduce peak memory in numerical solvers, simu
 # QZhong Solver Performance
 
 Optimize the cost of producing a **valid result**. When asked to optimize,
-implement and verify the change. For profiling or comparison alone, deliver
-the measurements and diagnosis without changing the solver.
+implement and verify the change. For profiling or comparison alone, leave
+the source, branch and index untouched.
+
+## Work on a new branch
+
+Before editing, identify the Git repository that owns the code. Record
+`git rev-parse HEAD` and `git status --short --branch`. Create a fresh
+local branch from the requested base or current HEAD with
+`git switch -c perf/<workload>-<focus>`. Choose a unique suffix on collision.
+Continue on that branch for the same task. If a change spans repositories,
+branch in each one you edit and commit dependencies before parent pointers.
+
+Preserve staged, unstaged and untracked user work. If it overlaps the task,
+create the branch with `git worktree add -b <branch> <path> <base>` and
+reproduce relevant local changes for both builds. Document any inputs the
+commit alone cannot reproduce. Keep user edits out of the patch.
+
+Commit each coherent, verified step as soon as it is ready, before moving to
+the next optimization. A regression test, a benchmark fix and an independent
+speedup can each stand alone. One focused change can take one commit.
+Inspect the staged diff. In an isolated worktree, use `git add -p` to
+separate your hunks from copied user edits. If unrelated files are staged,
+`git commit --only -- <paths>` works when you own every change in the
+named files. Include checks and measured effects in each commit message
+when available. Keep raw traces and temporary probes out of Git. Leave
+the branch local unless the user authorizes publication.
 
 ## Define success
 
@@ -80,7 +104,8 @@ improvements that meet the project's rules. Remove failed experiments you
 introduced without disturbing the user's work. Report a missed target,
 regression or inconclusive evidence plainly.
 
-Show before and after results by case, including median time, spread, repeat
-count, time reduction, speedup, peak memory and numerical differences against
-limits. Distinguish local gains from full-solve gains. Include the cause,
+For implementation work, report the branch, baseline revision and commits.
+Compare each case before and after. Include median time, spread, repeat count,
+time reduction, speedup, peak memory and numerical differences against limits.
+Distinguish local gains from full-solve gains. Include the cause,
 reproduction commands, raw result paths and any checks still outstanding.
