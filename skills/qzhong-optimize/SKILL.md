@@ -55,11 +55,31 @@ Keep a runnable baseline. Record the build, hardware, inputs, seed, precision,
 grid, stopping rules, worker counts and commands. Verify the baseline before
 tuning. Flag existing failures and keep them separate from regressions.
 
-Measure where time and memory go. Separate setup, iteration, transfers,
-host waits and output where they matter. For CUDA, time completed work
-across all participating streams. Use events for device phases and wall
-time for the full solve. Check peak host and device memory separately,
-including workspaces. Label estimates and unavailable measurements.
+Measure unprofiled wall time first. Separate setup, iteration and output
+where they matter. For CUDA, include completion of work on every relevant
+stream. Record peak host and device memory separately, including workspaces.
+Label estimates and unavailable measurements.
+
+## Choose a profiler by question
+
+Start with existing phase timings and counters. Identify which observation
+would change the next edit. If the cause is uncertain, collect the cheapest
+profile that can distinguish the likely causes. Inspect the result before
+changing code.
+
+| Question | What to collect |
+| --- | --- |
+| Where does CPU time go? | Use `perf stat` for selected counters. To find hot functions, sample an optimized build with symbols using `perf record` and inspect stacks with `perf report`. For Python orchestration, use `cProfile`. Trace waits separately when CPU use is low. |
+| Why is the GPU idle or the solve slow? | Capture a short Nsight Systems (`nsys`) timeline with CUDA and existing NVTX ranges. Follow launches, transfers, stream dependencies and host waits on the critical path. A long synchronization call can reflect earlier GPU work. Avoid adding overlapping durations. |
+| What limits one costly CUDA kernel? | On supported GPUs, filter Nsight Compute (`ncu`) to that kernel and a few representative launches after warmup. Select sections for the suspected limit, such as memory traffic or stalls. Collect more only if the findings warrant another replay. |
+| What drives peak memory? | Start with allocator high-water marks and workspace sizes. Trace allocation lifetimes around the peak if ownership or overlap remains unclear. |
+
+Check tool versions, hardware support and counter access before long runs.
+Limit capture to the relevant phase, including startup if that is the target.
+If tracing or counters are unavailable, use scoped timers, CUDA events with
+correct stream dependencies, or controlled A/B runs. Avoid adding a fence to
+each kernel. Record the limitation and which conclusions remain tentative.
+Keep traces outside the source tree.
 
 ## Test a change
 
@@ -79,9 +99,10 @@ whether gains come from cheaper steps, fewer steps or both.
 
 Compare the final candidate against the original baseline on the same
 hardware and inputs, with matching build settings except for the change
-under test. Run competing benchmarks serially per GPU. Warm up both versions
-for steady-state measurements, alternate A/B and B/A order, and repeat
-without profiling overhead. Measure cold starts separately when relevant.
+under test. Exclude profiler replay and instrumentation from speed claims.
+Run competing benchmarks serially per GPU. For steady-state timing, warm
+up both versions and alternate A/B and B/A order across repeated runs.
+Measure cold starts separately when relevant.
 Keep raw samples and record failures. Never drop a failed solve to make a
 timing comparison pass. Estimate noise with repeated baseline runs. If noise
 rivals the effect, check clock drift and contention, then repeat within budget.
@@ -97,6 +118,9 @@ numerical validity and acceptance separately.
 
 ## Decide and report
 
+For profiling alone, rank bottlenecks by their impact on the requested
+metric. Show the evidence, remaining uncertainty and the next experiment.
+
 Judge the user's target and the project's acceptance rules separately. A
 repeatable gain can fall short of the target. If it does, test another
 approach while the profile and remaining budget justify it. Keep verified
@@ -107,5 +131,6 @@ regression or inconclusive evidence plainly.
 For implementation work, report the branch, baseline revision and commits.
 Compare each case before and after. Include median time, spread, repeat count,
 time reduction, speedup, peak memory and numerical differences against limits.
-Distinguish local gains from full-solve gains. Include the cause,
-reproduction commands, raw result paths and any checks still outstanding.
+Distinguish local gains from full-solve gains. Cite the profile observation
+that motivated each change and whether the predicted effect appeared.
+Include reproduction commands, raw result paths and any outstanding checks.
