@@ -1,0 +1,4 @@
+interface:
+  display_name: "QZhong Solver Performance"
+  short_description: "Speed up numerical code and verify solver accuracy"
+  default_prompt: "Use $qzhong-optimize to speed up this solver, preserve numerical accuracy, and compare runtime and peak memory against the current version."
