@@ -1,12 +1,14 @@
 # Codex Skills
 
-Personal coding skills by QZhong. It makes the code more "me", not necessarily better.
+Personal coding and presentation skills by QZhong, capturing my conventions for
+code and slides.
 
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
 | [qzhong-cpp-style](skills/qzhong-cpp-style/SKILL.md) | Write, refactor, and review C++ and CUDA C++ in my numerical-library style. |
+| [qzhong-slide-style](skills/qzhong-slide-style/SKILL.md) | Create scientific slides in my light/grey-dark style or use Report Style for matching HTML, Beamer TeX, and PowerPoint decks. |
 
 The C++ style skill was developed from BSplineInterpolation, mct/libmeq,
 clap.h, and the cuMES coding guide. It captures typed numerical components,
@@ -43,17 +45,37 @@ Use $qzhong-cpp-style to review this C++ API for consistency with my style.
 The skill includes a [formatter baseline](skills/qzhong-cpp-style/assets/clang-format)
 for new projects without an existing `.clang-format`.
 
+For slides:
+
+```text
+Use $qzhong-slide-style to create or revise these slides in my preferred style.
+```
+
+For matching decks across formats, ask for Report Style.
+
+```text
+Use $qzhong-slide-style with Report Style to make editable HTML, TeX, and PowerPoint versions of this talk.
+```
+
 ## Repository layout
 
 ```text
 skills/
-└── qzhong-cpp-style/
+├── qzhong-cpp-style/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── assets/clang-format
+│   └── references/style-evidence.md
+└── qzhong-slide-style/
     ├── SKILL.md
     ├── agents/openai.yaml
-    ├── assets/clang-format
-    └── references/style-evidence.md
+    ├── assets/report-style/
+    ├── references/report-style.md
+    └── references/html-workflow.md
 ```
 
 ## License
 
-[MIT](LICENSE).
+The skills use the [MIT license](LICENSE). The bundled fonts carry their own
+[Libertine](skills/qzhong-slide-style/assets/report-style/fonts/Libertine-LICENCE.txt) and
+[Libertinus](skills/qzhong-slide-style/assets/report-style/fonts/Libertinus-OFL.txt) licenses.

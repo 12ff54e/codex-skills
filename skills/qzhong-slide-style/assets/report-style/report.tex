@@ -1,0 +1,38 @@
+\documentclass[english,aspectratio=169]{beamer}
+\input{theme.tex}
+\usepackage{tikz}
+\title{Report title}
+\author{Presenter}
+\date{Date}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Method}
+\subsection{Construction}
+\begin{frame}{Example list}
+  \begin{itemize}
+    \item First point.
+    \item Second point.
+    \item Third point.
+  \end{itemize}
+\end{frame}
+
+\section{Geometry}
+\subsection{Interval}
+\begin{frame}{Example figure}
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}
+      \draw[thick] (0,0) -- (8,0);
+      \foreach \x/\label in {0/a,4/m,8/b}{
+        \fill[structure.fg] (\x,0) circle (2.3pt);
+        \node[above=5pt] at (\x,0) {$\label$};
+      }
+    \end{tikzpicture}
+    \caption{Example relation $m=(a+b)/2$.}
+  \end{figure}
+\end{frame}
+\end{document}

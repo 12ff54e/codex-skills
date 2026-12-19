@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report title</title>
+<style>
+  @font-face { font-family: "Linux Libertine O"; src: url("fonts/LinLibertine_RB.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Regular.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Bold.otf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Italic.otf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Linux Libertine Mono O"; src: url("fonts/LinLibertine_M.otf"); font-weight: 400; font-style: normal; }
+  :root {
+    --blue: #3333b2;
+    --sans: "Libertinus Sans", "Linux Biolinum O", sans-serif;
+    --serif: "Linux Libertine O", "Linux Libertine", Georgia, serif;
+    --nav-height: 48px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; color: black; font: 29px/1.23 var(--sans); }
+  #deck {
+    position: absolute; left: 50%; top: 50%; width: 1200px; height: 675px;
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+  }
+  .slide { display: none; position: relative; height: 100%; background: white; }
+  .slide.current { display: flex; flex-direction: column; }
+  nav {
+    display: flex; flex: none; height: var(--nav-height); justify-content: space-between;
+    align-items: start; padding: 9px 23px 0; background: black; color: white;
+    font: bold 16px/19px var(--sans);
+  }
+  nav a { display: block; width: fit-content; text-decoration: none; color: #808080; }
+  nav a.active { color: red; }
+  nav a:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+  .slots { display: grid; grid-template-columns: repeat(var(--cols), 10px); grid-auto-rows: 10px; }
+  .dot { width: 8px; height: 8px; border: 1px solid #808080; border-radius: 50%; margin: 2px; }
+  .dot.near { border-color: white; }
+  .dot.here { border-color: white; background: white; }
+  .separator { width: 1px; height: 8px; margin: 2px 5px; background: #aaa; }
+  h2, h1 { color: white; font: bold 38px/1.12 var(--serif); margin: 0; }
+  h2 {
+    position: relative; padding: 5px 23px 4px; line-height: 1.24; background: var(--blue);
+    box-shadow: 0 4px 4px -1px #3333b280;
+  }
+  h2::before {
+    content: ""; position: absolute; inset: -8px 0 100%;
+    background: linear-gradient(black, var(--blue));
+  }
+  .body { flex: auto; min-height: 0; margin: 0 75px; display: flex; flex-direction: column; }
+  .body::before { content: ""; flex: 1 0 0; }
+  .body::after { content: ""; flex: 1.5 0 0; }
+  ul { margin: 21px 0 0; padding-left: 58px; list-style: none; }
+  li { position: relative; margin: 0; }
+  li + li { margin-top: 8px; }
+  li::before {
+    content: ""; position: absolute; width: 12px; height: 12px; left: -27px; top: .45em;
+    border-radius: 50%; background: radial-gradient(circle at 34% 30%, #aaaaf0, #33338e 42%, #171746 85%);
+  }
+  figure { margin: 0; text-align: center; }
+  figure svg { display: block; margin: 0 auto; max-width: 100%; }
+  figcaption { font-size: 26px; margin-top: 10px; }
+  code, pre { font-family: "Linux Libertine Mono O", monospace; }
+  footer { flex: none; text-align: right; font: bold 32px/1 var(--sans); padding: 5px 32px 8px; }
+  .cover-body { flex: auto; display: flex; flex-direction: column; justify-content: center; padding-bottom: 20px; text-align: center; }
+  h1 {
+    margin: 0 64px; padding: 29px 18px; background: var(--blue); border-radius: 11px;
+    box-shadow: 7px 8px 5px #0006;
+  }
+  .author { margin: 46px 0 0; }
+  .date { margin: 81px 0 0; }
+  @page { size: 12.5in 7.03125in; margin: 0; }
+  @media print {
+    html, body { margin: 0; background: white; print-color-adjust: exact; }
+    #deck { position: static; transform: none; width: 1200px; height: auto; }
+    .slide, .slide.current {
+      display: flex; flex-direction: column; width: 1200px; height: 675px;
+      break-inside: avoid; break-after: page;
+    }
+    .slide:last-child { break-after: auto; }
+  }
+</style>
+
+<main id="deck">
+  <section class="slide current" id="cover" aria-label="Title page">
+    <div class="cover-body">
+      <h1>Report title</h1>
+      <p class="author">Presenter</p>
+      <p class="date">Date</p>
+    </div>
+  </section>
+  <section class="slide" id="midpoint" data-section="Method" data-subsection="Construction">
+    <h2>Example list</h2>
+    <div class="body">
+      <ul>
+        <li>First point.</li>
+        <li>Second point.</li>
+        <li>Third point.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="slide" id="intervals" data-section="Geometry" data-subsection="Interval">
+    <h2>Example figure</h2>
+    <div class="body">
+      <figure>
+        <svg width="640" height="76" viewBox="0 0 640 76" role="img" aria-labelledby="interval-title">
+          <title id="interval-title">Three labeled points on a line.</title>
+          <line x1="20" x2="620" y1="58" y2="58" stroke="black" stroke-width="2"/>
+          <g fill="#3333b2">
+            <circle cx="20" cy="58" r="6"/><circle cx="320" cy="58" r="6"/><circle cx="620" cy="58" r="6"/>
+          </g>
+          <g text-anchor="middle" font-style="italic">
+            <text x="20" y="37">a</text><text x="320" y="37">m</text><text x="620" y="37">b</text>
+          </g>
+        </svg>
+        <figcaption>Example relation
+          <math><mi>m</mi><mo>=</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>/</mo><mn>2</mn></math>.</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const groups = new Map();
+  for (const slide of slides.filter(s => s.hasAttribute('data-section'))) {
+    const section = slide.dataset.section;
+    if (!groups.has(section)) groups.set(section, []);
+    const slots = groups.get(section);
+    const column = slots.length % 12;
+    if (column && slots.at(-1).dataset.subsection !== slide.dataset.subsection) {
+      // At column 12, leave an empty slot and start the next subsection on a new row.
+      slots.push(column === 11 ? null : 'separator');
+    }
+    slots.push(slide);
+  }
+
+  const rows = Math.max(1, ...Array.from(groups.values(), slots => Math.ceil(slots.length / 12)));
+  document.documentElement.style.setProperty('--nav-height', (48 + 10 * (rows - 1)) + 'px');
+  for (const [index, slide] of slides.entries()) {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Sections and frames');
+    for (const [name, slots] of groups) {
+      const group = document.createElement('div');
+      const label = document.createElement('a');
+      label.href = '#' + slots[0].id;
+      label.textContent = name;
+      if (slide.dataset.section === name) label.className = 'active';
+      group.append(label);
+      const dots = document.createElement('div');
+      dots.className = 'slots';
+      dots.style.setProperty('--cols', Math.min(12, slots.length));
+      for (const entry of slots) {
+        if (!entry || entry === 'separator') {
+          const gap = document.createElement('span');
+          if (entry) gap.className = 'separator';
+          dots.append(gap);
+          continue;
+        }
+        const link = document.createElement('a');
+        link.href = '#' + entry.id;
+        link.className = 'dot';
+        link.setAttribute('aria-label', entry.querySelector('h2').textContent);
+        if (entry === slide) {
+          link.classList.add('here');
+          link.setAttribute('aria-current', 'page');
+        } else if (entry.dataset.section === slide.dataset.section && entry.dataset.subsection === slide.dataset.subsection) {
+          link.classList.add('near');
+        }
+        dots.append(link);
+      }
+      group.append(dots);
+      nav.append(group);
+    }
+    slide.prepend(nav);
+    const footer = document.createElement('footer');
+    footer.textContent = (index + 1) + ' / ' + slides.length;
+    slide.append(footer);
+  }
+
+  function showSlide() {
+    const target = slides.find(s => '#' + s.id === location.hash) || slides[0];
+    for (const slide of slides) slide.classList.toggle('current', slide === target);
+  }
+  function scaleDeck() {
+    document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1200, innerHeight / 675));
+  }
+  addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, [contenteditable=true]')) return;
+    const current = slides.indexOf(document.querySelector('.current'));
+    const targets = {ArrowLeft: current - 1, PageUp: current - 1, ArrowRight: current + 1, PageDown: current + 1, Home: 0, End: slides.length - 1};
+    if (Object.hasOwn(targets, event.key)) {
+      event.preventDefault();
+      const next = slides[targets[event.key]];
+      if (next) location.hash = next.id;
+    }
+  });
+  addEventListener('hashchange', showSlide);
+  addEventListener('resize', scaleDeck);
+  scaleDeck();
+  showSlide();
+</script>
+</html>

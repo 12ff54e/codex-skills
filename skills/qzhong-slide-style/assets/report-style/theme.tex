@@ -1,0 +1,126 @@
+% Report Style theme for pdfLaTeX and Beamer.
+\usepackage{libertineRoman}
+\renewcommand{\sfdefault}{LibertinusSans-LF}
+\usepackage{libertineMono}
+\usepackage[LGR,T1]{fontenc}
+\hypersetup{colorlinks=true,linkcolor=red}
+
+\usetheme{Frankfurt}
+\usecolortheme{whale}
+\usefonttheme{structurebold}
+
+\setbeamerfont{frametitle}{family=\rmfamily}
+\setbeamerfont{title}{family=\rmfamily}
+\setbeamerfont{section title}{family=\rmfamily}
+\setbeamerfont{page number in head/foot}{size=\large}
+
+\setbeamertemplate{caption}{\insertcaption}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{etoolbox}
+
+% Maximum number of dots per row, within each section.
+\newcommand{\navdotsperrow}{12}
+
+\makeatletter
+
+% Use section-wide ordering; insert our own row breaks.
+\beamer@compresstrue
+
+\newcommand*{\nav@nextdot}{%
+  \advance\beamer@xpos by1\relax
+  \ifnum\beamer@xpos>\navdotsperrow\relax
+    \beamer@xpos=1\relax
+    \advance\beamer@ypos by1\relax
+  \fi
+}
+
+\newcommand*{\nav@patchfailed}{%
+  \PackageError{navwrap}{Cannot patch Beamer navigation}{}%
+}
+
+% Wrap the dot positions.
+\patchcmd{\slideentry}
+  {\advance\beamer@xpos by1\relax}
+  {\nav@nextdot}
+  {}{\nav@patchfailed}
+
+\patchcmd{\fakeslideentry}
+  {\advance\beamer@xpos by1\relax}
+  {\nav@nextdot}
+  {}{\nav@patchfailed}
+
+% Reserve the width of the widest row.
+\patchcmd{\slideentry}
+  {\global\beamer@section@min@dim\beamer@tempdim}
+  {\ifdim\beamer@tempdim>\beamer@section@min@dim
+     \global\beamer@section@min@dim\beamer@tempdim
+   \fi}
+  {}{\nav@patchfailed}
+
+\apptocmd{\beamer@section@set@min@width}
+  {\global\beamer@section@min@dim=0pt\relax}
+  {}{\nav@patchfailed}
+
+\makeatother
+
+% Let the header grow vertically to accommodate all rows.
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{section in head/foot}
+    \vskip2pt
+    \insertnavigation{\paperwidth}%
+    \vskip4pt
+  \end{beamercolorbox}%
+}
+
+\makeatletter
+
+\newif\ifnav@separator
+\newcount\nav@lastsubsection
+
+% Reserve a position for the separator when the subsection changes.
+\newcommand*{\nav@subsectiongap}[1]{%
+  \nav@separatorfalse
+  \ifnum\beamer@xpos>0\relax
+    \ifnum#1=\nav@lastsubsection\relax
+    \else
+      \ifnum\beamer@xpos<\numexpr\navdotsperrow-1\relax
+        \advance\beamer@xpos by1\relax
+        \nav@separatortrue
+      \else
+        % With one slot left, start a new row.
+        \beamer@xpos=\navdotsperrow\relax
+      \fi
+    \fi
+  \fi
+  \nav@lastsubsection=#1\relax
+}
+
+% Check the subsection before advancing to the next dot.
+\patchcmd{\slideentry}
+  {\nav@nextdot}
+  {\nav@subsectiongap{#2}\nav@nextdot}
+  {}{\nav@patchfailed}
+
+\patchcmd{\fakeslideentry}
+  {\nav@nextdot}
+  {\nav@subsectiongap{#2}\nav@nextdot}
+  {}{\nav@patchfailed}
+
+% Draw the separator in the reserved position.
+\patchcmd{\slideentry}
+  {\kern\beamer@tempdim}
+  {\kern\beamer@tempdim
+   \ifnav@separator
+     \rlap{\kern-\beamer@boxsize
+       \hbox to .1cm{\hfil
+         {\usebeamercolor[fg]{mini frame}%
+          \vrule width .3pt height .11cm depth .01cm}%
+         \hfil}}%
+   \fi}
+  {}{\nav@patchfailed}
+
+\pretocmd{\nav@subsectiongap}{\relax}
+  {}{\nav@patchfailed}
+\makeatother

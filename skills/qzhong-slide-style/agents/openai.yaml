@@ -1,0 +1,4 @@
+interface:
+  display_name: "QZhong Slide Style"
+  short_description: "Scientific slides in Report Style or the flexible profile"
+  default_prompt: "Use $qzhong-slide-style to create or revise these slides in my chosen presentation style."
