@@ -70,6 +70,7 @@ changing code.
 | Question | What to collect |
 | --- | --- |
 | Where does CPU time go? | Use `perf stat` for selected counters. To find hot functions, sample an optimized build with symbols using `perf record` and inspect stacks with `perf report`. For Python orchestration, use `cProfile`. Trace waits separately when CPU use is low. |
+| What if `perf` is unavailable or restricted? | Try `gprofng` clock sampling on the optimized binary before adding timers. Save the experiment in a fresh scratch directory with `gprofng collect app -p on -o "$run_dir/cpu.er" ./solver ...` and inspect `gprofng display text -functions "$run_dir/cpu.er"`. Use `-g` for source lines. No `-pg` rebuild is needed. Hardware counters may still require permission. |
 | Why is the GPU idle or the solve slow? | Capture a short Nsight Systems (`nsys`) timeline with CUDA and existing NVTX ranges. Follow launches, transfers, stream dependencies and host waits on the critical path. A long synchronization call can reflect earlier GPU work. Avoid adding overlapping durations. |
 | What limits one costly CUDA kernel? | On supported GPUs, filter Nsight Compute (`ncu`) to that kernel and a few representative launches after warmup. Select sections for the suspected limit, such as memory traffic or stalls. Collect more only if the findings warrant another replay. |
 | What drives peak memory? | Start with allocator high-water marks and workspace sizes. Trace allocation lifetimes around the peak if ownership or overlap remains unclear. |
