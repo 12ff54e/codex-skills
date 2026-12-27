@@ -1,0 +1,4 @@
+interface:
+  display_name: "QZhong Figure Style"
+  short_description: "Plot scientific figures in QZhong's thesis style"
+  default_prompt: "Use $qzhong-figure-style to plot these data in my thesis style and save the Matplotlib source and a publication PDF."

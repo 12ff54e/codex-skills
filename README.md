@@ -1,13 +1,13 @@
 # Codex Skills
 
-Personal coding and presentation skills by QZhong, capturing my conventions for
-code and slides.
+Personal Codex skills by QZhong for code, scientific figures, and slides.
 
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
 | [qzhong-cpp-style](skills/qzhong-cpp-style/SKILL.md) | Write, refactor, and review C++ and CUDA C++ in my numerical-library style. |
+| [qzhong-figure-style](skills/qzhong-figure-style/SKILL.md) | Plot publication figures in my thesis style with Python, NumPy, and Matplotlib. |
 | [qzhong-slide-style](skills/qzhong-slide-style/SKILL.md) | Create scientific slides in my light/grey-dark style or use Report Style for matching HTML, Beamer TeX, and PowerPoint decks. |
 
 The C++ style skill was developed from BSplineInterpolation, mct/libmeq,
@@ -22,10 +22,14 @@ which conventions recur and which remain project-specific.
 
 ## Install in Codex
 
-Ask Codex:
+Ask Codex to install the skill you want.
 
 ```text
 $skill-installer install qzhong-cpp-style from https://github.com/12ff54e/codex-skills/tree/main/skills/qzhong-cpp-style
+```
+
+```text
+$skill-installer install qzhong-figure-style from https://github.com/12ff54e/codex-skills/tree/main/skills/qzhong-figure-style
 ```
 
 If the installed skill does not appear, restart Codex.
@@ -44,6 +48,16 @@ Use $qzhong-cpp-style to review this C++ API for consistency with my style.
 
 The skill includes a [formatter baseline](skills/qzhong-cpp-style/assets/clang-format)
 for new projects without an existing `.clang-format`.
+
+For scientific figures, the skill includes a portable Matplotlib style and
+the fonts used in my thesis. The [preview](skills/qzhong-figure-style/references/thesis-style.png)
+shows curves, discrete samples, a signed mode, and a density map. The
+[example script](skills/qzhong-figure-style/scripts/preview.py) regenerates it
+without Mathematica or thesis data.
+
+```text
+Use $qzhong-figure-style to plot these simulation results alongside the analytic prediction. Save the Python source and a vector PDF.
+```
 
 For slides:
 
@@ -66,6 +80,13 @@ skills/
 │   ├── agents/openai.yaml
 │   ├── assets/clang-format
 │   └── references/style-evidence.md
+├── qzhong-figure-style/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── assets/qzhong_plot/
+│   ├── references/thesis-style.md
+│   ├── references/thesis-style.png
+│   └── scripts/preview.py
 └── qzhong-slide-style/
     ├── SKILL.md
     ├── agents/openai.yaml
@@ -77,5 +98,6 @@ skills/
 ## License
 
 The skills use the [MIT license](LICENSE). The bundled fonts carry their own
-[Libertine](skills/qzhong-slide-style/assets/report-style/fonts/Libertine-LICENCE.txt) and
-[Libertinus](skills/qzhong-slide-style/assets/report-style/fonts/Libertinus-OFL.txt) licenses.
+licenses for [Linux Biolinum and Linux Libertine in figures](skills/qzhong-figure-style/assets/qzhong_plot/fonts/OFL.txt),
+[Libertine in slides](skills/qzhong-slide-style/assets/report-style/fonts/Libertine-LICENCE.txt),
+and [Libertinus in slides](skills/qzhong-slide-style/assets/report-style/fonts/Libertinus-OFL.txt).
