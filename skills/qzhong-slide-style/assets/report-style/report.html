@@ -8,11 +8,12 @@
   @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Regular.otf"); font-weight: 400; font-style: normal; }
   @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Bold.otf"); font-weight: 700; font-style: normal; }
   @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Italic.otf"); font-weight: 400; font-style: italic; }
-  @font-face { font-family: "Linux Libertine Mono O"; src: url("fonts/LinLibertine_M.otf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Fira Code"; src: url("fonts/FiraCode-Regular.ttf"); font-weight: 400; font-style: normal; }
   :root {
     --blue: #3333b2;
     --sans: "Libertinus Sans", "Linux Biolinum O", sans-serif;
     --serif: "Linux Libertine O", "Linux Libertine", Georgia, serif;
+    --mono: "Fira Code", monospace;
     --nav-height: 48px;
   }
   * { box-sizing: border-box; }
@@ -58,7 +59,7 @@
   figure { margin: 0; text-align: center; }
   figure svg { display: block; margin: 0 auto; max-width: 100%; }
   figcaption { font-size: 26px; margin-top: 10px; }
-  code, pre { font-family: "Linux Libertine Mono O", monospace; }
+  code, pre, kbd, samp, .mono { font-family: var(--mono); }
   footer { flex: none; text-align: right; font: bold 32px/1 var(--sans); padding: 5px 32px 8px; }
   .cover-body { flex: auto; display: flex; flex-direction: column; justify-content: center; padding-bottom: 20px; text-align: center; }
   h1 {

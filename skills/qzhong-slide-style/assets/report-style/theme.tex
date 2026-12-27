@@ -1,8 +1,14 @@
 % Report Style theme for pdfLaTeX and Beamer.
 \usepackage{libertineRoman}
 \renewcommand{\sfdefault}{LibertinusSans-LF}
-\usepackage{libertineMono}
 \usepackage[LGR,T1]{fontenc}
+
+% From fonts/ run ttf2tfm FiraCode-Regular.ttf -n -q -p ec.enc -u FiraCode-T1.tfm
+\pdfmapline{+FiraCode-T1 FiraCode-Regular "ECEncoding ReEncodeFont" <ec.enc <fonts/FiraCode-Regular.ttf}
+\DeclareFontFamily{T1}{FiraCode}{\hyphenchar\font=-1}
+\DeclareFontShape{T1}{FiraCode}{m}{n}{<-> s*[0.90] fonts/FiraCode-T1}{}
+\renewcommand{\ttdefault}{FiraCode}
+
 \hypersetup{colorlinks=true,linkcolor=red}
 
 \usetheme{Frankfurt}

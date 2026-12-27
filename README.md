@@ -76,6 +76,7 @@ skills/
 
 ## License
 
-The skills use the [MIT license](LICENSE). The bundled fonts carry their own
-[Libertine](skills/qzhong-slide-style/assets/report-style/fonts/Libertine-LICENCE.txt) and
-[Libertinus](skills/qzhong-slide-style/assets/report-style/fonts/Libertinus-OFL.txt) licenses.
+The skills use the [MIT license](LICENSE). The bundled fonts carry their own licenses for
+[Libertine](skills/qzhong-slide-style/assets/report-style/fonts/Libertine-LICENCE.txt),
+[Libertinus](skills/qzhong-slide-style/assets/report-style/fonts/Libertinus-OFL.txt) and
+[Fira Code](skills/qzhong-slide-style/assets/report-style/fonts/FiraCode-OFL.txt).

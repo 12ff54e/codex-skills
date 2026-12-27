@@ -21,6 +21,9 @@ preference. For that profile, follow the visual language, typography, and HTML
 workflow below. When revising a deck, retain its profile and delivery format
 unless the user asks for a change.
 
+Use **Fira Code** for all monospace text in both profiles, including code,
+paths, source references and labels in diagrams.
+
 Both profiles share the story, mathematics, and evidence guidance. Preserve the
 author's scientific claims, notation, data, and speaker notes during a restyle.
 
@@ -108,9 +111,8 @@ while ensuring either theme can print legibly when selected.
 
 ## Flexible profile typography
 
-- Use Linux Libertine for prose, Linux Biolinum for headings and labels, and
-  Fira Code for code, paths, and source references. Keep headings regular weight;
-  reserve emphasis for meaningful distinctions.
+- Use Linux Libertine for prose and Linux Biolinum for headings and labels.
+  Keep headings regular weight and reserve emphasis for meaningful distinctions.
 - Reuse shared font and role-specific size scales. Apply them consistently to
   screen, responsive, print, and generated-figure typography. Let the math
   renderer retain its own glyphs and metrics.

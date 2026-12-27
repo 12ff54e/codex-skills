@@ -10,14 +10,16 @@ the three starters in the [rendered preview](report-style-preview.png).
 
 | Format | Source and use |
 | --- | --- |
-| TeX | Copy [report.tex](../assets/report-style/report.tex) and [theme.tex](../assets/report-style/theme.tex) together. Edit Beamer frames and compile with `latexmk -pdf report.tex`. Repeated pdfLaTeX runs also populate the navigation and frame totals. |
+| TeX | Copy [report.tex](../assets/report-style/report.tex), [theme.tex](../assets/report-style/theme.tex) and the [fonts folder](../assets/report-style/fonts/) together. Edit Beamer frames and compile with `latexmk -pdf report.tex`. Repeated pdfLaTeX runs also populate the navigation and frame totals. |
 | HTML | Copy [report.html](../assets/report-style/report.html) and its [fonts folder](../assets/report-style/fonts/). Edit the HTML sections, text, MathML, and SVG elements. Give each slide a unique ID. Set its short section and subsection names in the data attributes. The page builds its own navigation and supports keyboard, direct links, and print. |
 | PowerPoint | Open the [editable starter](../assets/report-style/report.pptx). For a new slide sequence, adapt [report_pptx.py](../assets/report-style/report_pptx.py) with its adjacent fonts folder. Add each content frame to `frames` with a body drawing function, then run `python3 report_pptx.py talk.pptx` with `python-pptx` and Pillow installed. The builder updates section links, dots, and counts. In a hand-edited file, refresh those objects after inserting or moving slides. |
 
 For a multi-format talk, draft the outline once and use the same figure data
 for all versions. Copy the starters into the delivery project before editing.
-The HTML starter reads its fonts locally. Install the bundled OpenType faces on
-the PowerPoint viewing machine, or embed them in PowerPoint where supported.
+Use Fira Code for all monospace text. HTML reads the bundled fonts locally.
+The Beamer theme uses the bundled TrueType font and T1 metrics for `\texttt`.
+In the PowerPoint builder, pass `family="Fira Code"` for code and paths.
+Install the bundled fonts on the viewing machine or embed them in PowerPoint.
 Keep the font license files with any fonts you distribute.
 
 ## Visual rules
@@ -32,7 +34,7 @@ meeting dates, project paths, and unpublished results out of the reference.
 | Headline | Black field with small bold Libertinus Sans section names. Start 23 px from the left. Use red for the current section, grey for other sections, and grey for every section on the cover. |
 | Mini frames | Place a filled white dot on the current frame, white rings in its subsection, and muted rings elsewhere. Use roughly 8 px dots on a 10 px grid. Each section wraps at 12 positions per row. A subsection rule takes one position. When only one position remains, start the new subsection on the next row. Reserve the widest row in each section and enough height for the tallest section across the deck. |
 | Frame title | Full-width blue band (`#3333b2`), short shaded edges, white bold Linux Libertine serif text. Inset the title about 23 px. Allow about 56 px for one 38 px title line and grow the band for wrapped titles. |
-| Body | White background, black 29 px Libertinus Sans prose, Linux Libertine Mono for code, typeset mathematics. Start prose about 75 px from the left and first-level list text about 133 px from the left. Use small blue bullets. Let short content sit near the vertical middle as Beamer does. |
+| Body | White background, black 29 px Libertinus Sans prose, Fira Code for monospace text, typeset mathematics. Start prose about 75 px from the left and first-level list text about 133 px from the left. Use small blue bullets. Let short content sit near the vertical middle as Beamer does. |
 | Cover | Keep the headline and footer. Center a bold white serif title in a rounded blue panel with a small lower-right shadow, inset about 64 px on either side. Center the author and date on separate lines below it. |
 | Footer and captions | Set a bold black current / total frame count at bottom right, about 32 px from the right edge. Captions contain only the caption text. Omit Beamer's navigation toolbar. |
 
