@@ -1,6 +1,6 @@
 ---
 name: qzhong-cpp-style
-description: Write, refactor, or review C++ and CUDA C++ in QZhong's personal style, inferred from BSplineInterpolation, mct/libmeq, clap.h, and the cuMES coding guide. Use for C++ implementation in QZhong's projects or requests to code like QZhong; preserve the target project's compatibility and local conventions.
+description: Write, refactor, or review C++ and CUDA C++ in QZhong's personal style, inferred from BSplineInterpolation, mct/libmeq, clap.h, and the cuMES coding guide. Use for C++ work in QZhong's projects, requests to code like QZhong, or adding QZhong's default .clang-format to a project that lacks one.
 ---
 
 # QZhong C++ Style
@@ -17,6 +17,13 @@ nearby interface and implementation. Follow explicit task/repository rules
 first, then the conventions of the code being edited, then these defaults.
 Use cuMES's explicit naming and ownership rules as defaults for new code.
 Do not rename established APIs or modernize an entire file just to match them.
+
+Use the project's formatter settings, including any `.clang-format` or
+`_clang-format` inherited from a parent directory. When adding or editing C++
+or CUDA code without an applicable formatter configuration, copy
+[assets/.clang-format](assets/.clang-format) to `.clang-format` in the project
+root. Do not replace existing settings, reformat unrelated code, or add the
+file during a review-only task.
 
 BSplineInterpolation supports C++11; cuMES requires strict C++20. Use the
 target's standard. On C++20 targets, express new constraints with
@@ -43,17 +50,14 @@ not require reopening the original projects.
   suffixes such as `build_solver_` occur frequently; follow neighboring code
   rather than requiring a suffix for every private function. Plain data structs
   can expose named fields directly.
-- Use the existing `.clang-format`. The shared baseline is Chromium, four-space
-  indentation, 80 columns, attached braces, and short if/loop/block bodies
-  allowed on one line. Small accessors like `size() const { return size_; }`
-  and guards like `if (empty()) { return; }` fit the style.
+- The default uses Chromium style with four-space indentation, an 80-column
+  limit, and attached braces. Short blocks, loops, and `if` statements can
+  fit on one line, as in `size() const { return size_; }` and
+  `if (empty()) { return; }`.
 - Wrap long templates, signatures, initializer lists, and formulas with the
   formatter's continuation alignment. Keep `T*`/`T&` spelling and include
   grouping consistent with the target. Include order differs between the old
   libraries and cuMES; there is no universal personal include order.
-- For a new project without a formatter, use
-  [assets/clang-format](assets/clang-format) as a `.clang-format` starting point.
-  Do not replace an existing configuration or reformat unrelated code.
 
 ## Types, APIs, and decomposition
 

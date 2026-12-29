@@ -46,8 +46,10 @@ For a review:
 Use $qzhong-cpp-style to review this C++ API for consistency with my style.
 ```
 
-The skill includes a [formatter baseline](skills/qzhong-cpp-style/assets/clang-format)
-for new projects without an existing `.clang-format`.
+When adding or editing C++ or CUDA code, the skill follows the project's
+formatter settings. If none apply, it copies its
+[default `.clang-format`](skills/qzhong-cpp-style/assets/.clang-format)
+to the project root.
 
 For scientific figures, the skill includes a portable Matplotlib style and
 the fonts used in my thesis. The [preview](skills/qzhong-figure-style/references/thesis-style.png)
@@ -78,7 +80,7 @@ skills/
 ├── qzhong-cpp-style/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
-│   ├── assets/clang-format
+│   ├── assets/.clang-format
 │   └── references/style-evidence.md
 ├── qzhong-figure-style/
 │   ├── SKILL.md
