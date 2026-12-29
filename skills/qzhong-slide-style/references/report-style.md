@@ -11,7 +11,7 @@ the three starters in the [rendered preview](report-style-preview.png).
 | Format | Source and use |
 | --- | --- |
 | TeX | Copy [report.tex](../assets/report-style/report.tex), [theme.tex](../assets/report-style/theme.tex) and the [fonts folder](../assets/report-style/fonts/) together. Edit Beamer frames and compile with `latexmk -pdf report.tex`. Repeated pdfLaTeX runs also populate the navigation and frame totals. |
-| HTML | Copy [report.html](../assets/report-style/report.html) and its [fonts folder](../assets/report-style/fonts/). Edit the HTML sections, text, MathML, and SVG elements. Give each slide a unique ID. Set its short section and subsection names in the data attributes. The page builds its own navigation and supports keyboard, direct links, and print. |
+| HTML | Copy [report.html](../assets/report-style/report.html) with its [fonts](../assets/report-style/fonts/) and [KaTeX](../assets/report-style/katex/) folders. Edit the HTML sections, text, TeX formulas, and SVG elements. Give each slide a unique ID. Set its short section and subsection names in the data attributes. The page builds its own navigation and supports keyboard, direct links, and print. |
 | PowerPoint | Open the [editable starter](../assets/report-style/report.pptx). For a new slide sequence, adapt [report_pptx.py](../assets/report-style/report_pptx.py) with its adjacent fonts folder. Add each content frame to `frames` with a body drawing function, then run `python3 report_pptx.py talk.pptx` with `python-pptx` and Pillow installed. The builder updates section links, dots, and counts. In a hand-edited file, refresh those objects after inserting or moving slides. |
 
 For a multi-format talk, draft the outline once and use the same figure data
@@ -71,9 +71,11 @@ audience can see what changed.
 
 ## Preserve editability and check the result
 
-- Keep headings, prose, tables, and captions as native content. Use LaTeX math,
-  HTML MathML or editable TeX markup, and PowerPoint equations for structured
-  formulas. Simple inline expressions can use styled text runs.
+- Keep headings, prose, tables, and captions as native content. In HTML, put
+  editable TeX in `data-tex` attributes. The starter uses KaTeX to render
+  inline math by default and display math on elements with `class="math-display"`.
+  Use LaTeX math in Beamer and native equations in PowerPoint. Simple inline
+  expressions in PowerPoint can use styled text runs.
 - Build diagrams from TikZ paths, inline SVG elements, and PowerPoint shapes.
   For plots built from data, retain the data and plotting source. Use a native
   PowerPoint chart with its workbook when it can express the result. For a
@@ -88,7 +90,7 @@ audience can see what changed.
   figure bounds, captions, font substitution, and footer. Check the longest
   title and any wrapped dot rows. Split an overflowing frame or shorten its
   text before changing the type scale.
-- Open HTML offline with its font assets. Check section links, arrow keys, and
-  one slide per printed page. In PowerPoint, check a section jump, select and
+- Open HTML offline. Check KaTeX rendering, section links, arrow keys, and one
+  slide per printed page. In PowerPoint, check a section jump, select and
   edit a text box, and inspect the objects or data that make up a figure.
   State which viewer you used when reporting the comparison.

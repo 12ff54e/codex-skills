@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report title</title>
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
   @font-face { font-family: "Linux Libertine O"; src: url("fonts/LinLibertine_RB.otf"); font-weight: 700; font-style: normal; }
   @font-face { font-family: "Libertinus Sans"; src: url("fonts/LibertinusSans-Regular.otf"); font-weight: 400; font-style: normal; }
@@ -113,7 +114,7 @@
           </g>
         </svg>
         <figcaption>Example relation
-          <math><mi>m</mi><mo>=</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>/</mo><mn>2</mn></math>.</figcaption>
+          <span class="math-inline" data-tex="m=(a+b)/2"></span>.</figcaption>
       </figure>
     </div>
   </section>
@@ -197,5 +198,14 @@
   addEventListener('resize', scaleDeck);
   scaleDeck();
   showSlide();
+</script>
+<script src="katex/katex.min.js"></script>
+<script>
+  for (const element of document.querySelectorAll('[data-tex]')) {
+    katex.render(element.dataset.tex, element, {
+      displayMode: element.classList.contains('math-display'),
+      throwOnError: false
+    });
+  }
 </script>
 </html>

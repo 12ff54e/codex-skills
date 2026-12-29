@@ -34,11 +34,16 @@ variables instead of scattering palette and font values throughout deck CSS.
 Preserve role-specific scales in responsive and print rules. Redraw plots after
 changing shared font or figure scales.
 
-Render equations through the existing `data-tex` convention. For inline math:
+Use KaTeX to render the TeX in `data-tex` attributes. Keep the deck's existing
+math classes and pass `displayMode: true` for display equations.
 
 ```html
 <span class="math-inline" data-tex="\boldsymbol{B}"></span>
+<div class="math-display" data-tex="\nabla \cdot \boldsymbol{B} = 0"></div>
 ```
+
+Check that both inline and display math render without KaTeX errors on screen
+and in print. Use the same KaTeX version for the script, stylesheet, and fonts.
 
 Preserve `data-title`, `data-chapter`, `data-summary`, and `.speaker-notes` where
 the deck uses them. Reuse semantic layout classes and code-native diagrams when

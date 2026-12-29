@@ -119,6 +119,9 @@ while ensuring either theme can print legibly when selected.
 
 ## Mathematics in both profiles
 
+- In HTML slides, use **KaTeX** for all inline and display math. Keep the TeX
+  source editable. Include the KaTeX stylesheet, fonts, and any scripts the
+  deck needs in offline exports.
 - Typeset mathematical variable names and numerical quantities in prose, titles,
   tables, captions, and notes. Keep literal code, paths, commit IDs, versions,
   dates, and navigation labels in ordinary text or code formatting.
