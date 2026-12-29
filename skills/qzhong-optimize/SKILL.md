@@ -84,8 +84,12 @@ Keep traces outside the source tree.
 
 ## Test a change
 
-For CUDA workloads, use the [CUDA optimization reference](references/cuda.md)
-to choose an experiment and its checks from the profile.
+Choose an experiment and its checks from the reference that matches the
+measured bottleneck.
+
+- [CPU optimization](references/cpu.md) covers loops, cache use, SIMD,
+  threading and NUMA.
+- [CUDA optimization](references/cuda.md) covers kernels, launches and transfers.
 
 Use the profile and prior experiments to choose a bottleneck. A phase that
 takes 8% of the wall time cannot by itself deliver a 20% cut. Test a focused
