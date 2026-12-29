@@ -84,6 +84,9 @@ Keep traces outside the source tree.
 
 ## Test a change
 
+For CUDA workloads, use the [CUDA optimization reference](references/cuda.md)
+to choose an experiment and its checks from the profile.
+
 Use the profile and prior experiments to choose a bottleneck. A phase that
 takes 8% of the wall time cannot by itself deliver a 20% cut. Test a focused
 change and reprofile when the bottleneck moves. Consider reuse, data movement
