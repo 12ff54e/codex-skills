@@ -54,6 +54,11 @@ not require reopening the original projects.
   limit, and attached braces. Short blocks, loops, and `if` statements can
   fit on one line, as in `size() const { return size_; }` and
   `if (empty()) { return; }`.
+- Use one blank line between logical groups inside function, struct, and class
+  definitions. In functions, separate distinct steps such as validation, setup,
+  and computation. In structs and classes, group members by purpose, even
+  within a single access section. Keep closely related statements and
+  declarations together.
 - Wrap long templates, signatures, initializer lists, and formulas with the
   formatter's continuation alignment. Keep `T*`/`T&` spelling and include
   grouping consistent with the target. Include order differs between the old
